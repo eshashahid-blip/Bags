@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #fafafa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+         :root {
+    --primary-color: #222; /* Black for premium bag brand look */
+    --accent-color: #d4af37; /* Gold touch */
+    --bg-light: #f9f9f9;
+}
+        .payment{
+            padding: 20px;
+            border-radius: 10px;
+            background: #ffffff;
+             max-width: 500px;
+    width: 100%;
+            text-align: center;
+        }
+        .payment:hover{
+            box-shadow: 0px 5px 10px 5px rgb(138, 131, 131);
+        }
+        h2{
+            margin-bottom: 20px;
+        }
+        .card-icons img{
+            width: 50px;
+            margin: 5px;
+        }
+        .input-group{
+            display: flex;
+            flex-direction: column;
+            margin: 10px 0px;
+        }
+        .input-group label{
+            text-align: left;
+            font-size: 14px;
+            margin-bottom: 5px;
+            color: black;
+        }
+        .input-group-row{
+            display: flex;
+            justify-content: space-between;
+        }
+        .input-group-row .input-group{
+            width: 50%;
+        }
+        button{
+            border: none;
+            font-size: 18px;
+            border-radius: 5px;
+            padding: 10px;
+            width: 100%;
+            cursor: pointer;
+            background-color: black;
+            color: #fafafa;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+        button:hover{
+            background-color:rgb(64, 69, 70);
+        }
+        .input-group input{
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+    <div class="payment">
+    <div id="payment-success-msg" style="display:none; position:fixed; top:0; left:0; width:100%; background:#28a745; color:white; text-align:center; padding:15px; z-index:1000; font-family: sans-serif;">
+        ✅ Payment Successfully Done! Redirecting...
+    </div>
+
+    <h1>Payment Details</h1>
+    <form id="paymentForm">
+        <div class="card-icons">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Visa.svg/120px-Visa.svg.png" width="50" alt="">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Mastercard_2019_logo.svg/120px-Mastercard_2019_logo.svg.png" width="50" alt="">
+        </div>
+        <div class="input-group">
+            <label><h2>Card Holder Name</h2></label>
+            <input type="text" placeholder="Enter your name" required id="cardHolderName">
+        </div>
+        <div class="input-group">
+            <label><h2>Card Number</h2></label>
+            <input type="text" placeholder="Enter your card number" required id="cardNumber" maxlength="16">
+        </div>
+        <div class="input-group-row" style="display: flex; gap: 10px;">
+            <div class="input-group">
+                <label><h2>Expiration Date</h2></label>
+                <input type="text" placeholder="MM/YY" maxlength="5" required id="expiryDate">
+            </div>
+            <div class="input-group">
+                <label><h2>CVV</h2></label>
+                <input type="text" placeholder="123" maxlength="3" required id="cvv">
+            </div>
+        </div>
+        <button type="submit" class="submit" style="margin-top: 20px; width: 100%; padding: 10px; cursor: pointer;">Pay Now</button>
+        <script>
+            const paymentForm = document.getElementById('paymentForm');
+            const successMsg = document.getElementById('payment-success-msg');
+        
+            paymentForm.addEventListener('submit', function(event) {
+                event.preventDefault();
+        
+                // Get the form input values
+                const cardHolderName = document.getElementById('cardHolderName').value.trim();
+                const cardNumber = document.getElementById('cardNumber').value.trim();
+                const expiryDate = document.getElementById('expiryDate').value.trim();
+                const cvv = document.getElementById('cvv').value.trim();
+        
+                // Simple validation checks
+                if (!cardHolderName || !cardNumber || !expiryDate || !cvv) {
+                    alert("Please fill in all fields.");
+                    return;
+                }
+        
+                // Validate card number (only numbers and 16 digits)
+                const cardNumberRegex = /^[0-9]{16}$/;
+                if (!cardNumber.match(cardNumberRegex)) {
+                    alert("Please enter a valid 16-digit card number.");
+                    return;
+                }
+        
+                // Validate expiration date (MM/YY format)
+                const expiryDateRegex = /^(0[1-9]|1[0-2])\/\d{2}$/;
+                if (!expiryDate.match(expiryDateRegex)) {
+                    alert("Please enter a valid expiration date (MM/YY).");
+                    return;
+                }
+        
+                // Validate CVV (3 digits)
+                const cvvRegex = /^[0-9]{3}$/;
+                if (!cvv.match(cvvRegex)) {
+                    alert("Please enter a valid 3-digit CVV.");
+                    return;
+                }
+        
+                // Show success message and process the payment
+                successMsg.style.display = 'block';
+                const btn = document.querySelector('.submit');
+                btn.innerText = "Processing...";
+                btn.disabled = true;
+        
+                // Simulate form submission
+                setTimeout(function() {
+                    window.location.href = "index.html"; 
+                }, 2000);
+            });
+        </script>
+        
+</body>
+</html>

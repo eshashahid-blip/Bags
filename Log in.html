@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+ * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color:#fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    border-radius: 10px;
+}
+
+.logincontainer{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+}
+.logincontainer:hover{
+          box-shadow: 3px 5px 10px 4px rgb(59, 50, 50);
+          transform: translateY(-5s);
+}
+.form{
+    background-color:cadetblue;
+    padding: 30px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    width: 400px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #050505;
+}
+
+input{
+    margin-bottom: 20px;
+}
+
+ label {
+    display: block;
+    margin-bottom: 5px;
+    color: #000000;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+input:focus {
+    border-color: #000000;
+    outline: none;
+}
+
+
+
+ input {
+    margin-right: 10px;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 10px;
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.login-btn:hover {
+    background-color: #0056b3;
+}
+.forget-password{
+    margin: 10px;
+    margin-left: 200px;
+}
+p {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+p a {
+    color: #1622d4;
+    text-decoration: underline;
+    
+}
+
+p a:hover {
+    text-decoration: underline;
+}
+  /* medium screens (like tablets) */
+    @media (min-width:601px) and (max-width:1024px) {
+        body{
+            background-color: rgb(194, 193, 191);
+        }
+        h1{
+            color: black;
+            font-size: 30px
+        }
+    }
+    /* large screens(desktops) */
+    @media  (min-width: 1025) {
+        body{
+             background-color:rgb(89, 110, 110);
+        }
+        h1{
+            color: rgb(0, 0, 0);
+            font-size: 40px;
+        }
+    }
+    </style>
+</head>
+<body>
+    <div class="logincontainer">
+        <div class="form">
+            <h1>Login</h1>
+            <form id="loginForm" onsubmit="return handleLogin(event)">
+                <label>Username</label>
+                <input type="text" id="user" placeholder="Enter your username" required>
+                <p id="userError" style="color: rgb(7, 6, 6); font-size: 12px; margin: 0;"></p>
+                <br>
+    
+                <label>Password</label>
+                <input type="password" id="pass" placeholder="Enter your password" required>
+                <p id="passError" style="color: rgb(5, 5, 5); font-size: 12px; margin: 0;"></p>
+    
+                <div class="forget-password">
+                    <a href="#">Forgot Password?</a>
+                </div>
+                <button type="submit" class="login-btn">Login</button>
+            </form>
+            <div>
+                <p>For Sign-up <a href="./singup.html">Sign-up</a></p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function handleLogin(event) {
+            // Prevent the form from refreshing
+            event.preventDefault();
+    
+            // Get input values
+            const username = document.getElementById("user").value.trim();
+            const password = document.getElementById("pass").value.trim();
+            
+            // Elements for error messages
+            const userError = document.getElementById("userError");
+            const passError = document.getElementById("passError");
+    
+            // Clear any previous errors
+            userError.textContent = "";
+            passError.textContent = "";
+    
+            let isValid = true;
+    
+            // 1. Username Validation
+            if (username === "") {
+                userError.textContent = "Username is required!";
+                isValid = false;
+            } else if (username.length < 4) {
+                userError.textContent = "Username must be at least 4 characters long.";
+                isValid = false;
+            } else if (!/^[a-zA-Z0-9]+$/.test(username)) {  // Only letters and numbers allowed
+                userError.textContent = "Username can only contain letters and numbers!";
+                isValid = false;
+            }
+    
+            // 2. Password Validation
+            if (password === "") {
+                passError.textContent = "Password is required!";
+                isValid = false;
+            } else if (password.length < 6) {
+                passError.textContent = "Password must be at least 6 characters long.";
+                isValid = false;
+            } else if (!/[A-Z]/.test(password)) {  // At least one uppercase letter
+                passError.textContent = "Password must contain at least one uppercase letter.";
+                isValid = false;
+            } else if (!/[0-9]/.test(password)) {  // At least one number
+                passError.textContent = "Password must contain at least one number.";
+                isValid = false;
+            } else if (!/[!@#$%^&*(),.?":{}|<>]/.test(password)) {  // At least one special character
+                passError.textContent = "Password must contain at least one special character.";
+                isValid = false;
+            }
+    
+            // If everything is valid
+            if (isValid) {
+                alert("Login Successful!");
+                
+                // Redirect to the main page (change this to your actual main page)
+                window.location.href = "index.html"; 
+            }
+    
+            return false;
+        }
+    </script>
+    
+</body>
+</html>
